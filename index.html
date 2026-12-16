@@ -98,7 +98,7 @@ button.fx{pointer-events:none}button.fx.vis{pointer-events:auto}
     <div class="env-letter"></div>
     <div class="env-front"></div>
     <div class="env-flap"></div>
-    <div class="seal">♥</div>
+    <div class="seal">🎄</div>
   </div>
   <div class="pass">
     <input id="pw" type="password" placeholder="Contraseña" autocomplete="off" aria-label="Contraseña">
@@ -185,23 +185,39 @@ button.fx{pointer-events:none}button.fx.vis{pointer-events:auto}
 <script>
 /* ========================================================= */
 const LETTERS = [
-  { pass:"en tu silencio encontre amistad", typeTime:400, hold:15, kicker:"Una carta para ti", title:"Donde descansa mi alma,",
+  { pass:"en tu silencio encontre amistad", typeTime:90, hold:15, kicker:"Una carta para ti", title:"Donde descansa mi alma",
     text:`Querida Sara:
-    Contigo encontré una comodidad muy bonita: esa en la que no hace falta hablar para estar
-    en paz. Epicuro pensaba que la amistad es de los bienes más grandes para vivir feliz y en
-    calma, y a tu lado, incluso en silencio, entiendo por qué.
-    También me enseñaste a ser valiente. Admiro que digas lo que sientes, sin esconderlo, y
-    cuando te veo me dan ganas de atreverme yo también.
-    Haberte encontrado ha sido el mayor regalo navideño de este año. Gracias por ser mi
-    calma y mi ejemplo.
-    Ojalá sepas que ese lugar tranquilo que me regalas también lo tienes en mí. Cuando no
-    quieras hablar, me quedo contigo; y cuando quieras decirlo todo, aquí estoy para
-    escucharte.
-    Feliz Navidad. Ojalá la vida te abrace tan bonito como se siente estar contigo.`, sign:"Con cariño,Selene"},
-  { pass:"mi capítulo favorito", typeTime:40, hold:15, kicker:"Una carta para ti", title:",",
-    text:``, sign:"" },
-  { pass:"contigo soy libre", typeTime:40, hold:15, kicker:"Una carta para ti", title:",",
-    text:``, sign:"" }
+    Contigo encontré una comodidad muy bonita: esa en la que no hace falta hablar para estar en paz. Epicuro pensaba que la amistad es de los bienes más grandes para vivir feliz y en calma, y a tu lado, incluso en silencio, entiendo por qué.
+
+    También me enseñaste a ser valiente. Admiro que digas lo que sientes, sin esconderlo, y cuando te veo me dan ganas de atreverme yo también.
+
+    Haberte encontrado ha sido el mayor regalo navideño de este año. Gracias por ser mi calma y mi ejemplo.
+
+    Ojalá sepas que ese lugar tranquilo que me regalas también lo tienes en mí. Cuando no quieras hablar, me quedo contigo; y cuando quieras decirlo todo, aquí estoy para escucharte.
+
+    Feliz Navidad. Ojalá la vida te abrace tan bonito como se siente estar contigo.`, sign:"Con cariño,Selene." },
+  { pass:"mi capitulo favorito", typeTime:90, hold:15, kicker:"Una carta para ti", title:"Las páginas más bonitas de mi año",
+    text:`Querido Sebas:
+    Si mi año fuera uno de esos libros de romance que tanto te gustan, tú serías ese capítulo que una subraya y vuelve a leer.
+
+    Me enseñaste que expresar lo que se lleva dentro no tiene por qué dar miedo. Tú sabes escuchar, sabes decir las cosas y me apoyas de una forma que me hace sentir acompañada. Qué suerte que, además de psicólogo, seas tan buen amigo.
+
+    Haberte encontrado ha sido el mayor regalo navideño de este año. Gracias por escucharme, por apoyarme y por creer en mí incluso cuando yo dudo.
+
+    Aristóteles decía que un buen amigo es como otro yo. Creo que por eso contigo me entiendo mejor: a veces me ayudas a ver en mí lo que sola no alcanzaba a mirar.
+
+    Feliz Navidad. Te deseo historias preciosas, en los libros y sobre todo en tu vida.`, sign:"Con cariño,Selene." },
+  { pass:"contigo soy libre", typeTime:90, hold:15, kicker:"Una carta para ti", title:"La chispa de mi días",
+    text:`Querida Euni:
+    Contigo puedo ser yo, completita, sin pensar si me vas a juzgar. Me quieres como soy, y eso se siente como llegar a casa.
+
+    Me enseñaste que no tengo que guardar mi lado loco. Nietzsche decía que hay que llevar un caos dentro para dar a luz una estrella que baila, y contigo la mía baila sin pena, se ríe fuerte y dice que sí a los planes más inesperados.
+
+    Haberte encontrado ha sido el mayor regalo navideño de este año. Gracias por las risas y por quererme tan libre.
+
+    Ojalá nos falten manos para contar las aventuras que vienen. Quiero más carcajadas hasta que duela la panza, más locuras contigo y más días de esos que se cuentan una y otra vez.
+
+    Feliz Navidad. Que nunca se te apague esa chispa que nos alegra a quienes te tenemos cerca.`,sign:"Con cariño,Selene." }
 ];
 
 const $=id=>document.getElementById(id);
@@ -209,7 +225,6 @@ const lock=$('lock'),scene=$('scene'),env=$('envelope'),pw=$('pw'),msg=$('msg');
 const dark=$('dark'),flame=$('flame'),wick=$('wick'),body=$('body'),match=$('match'),hint=$('hint'),end=$('end');
 let shown=-1,current=null,state='lock',lit=false,t0=0,mx=innerWidth/2,my=innerHeight/2;
 
-/* ---- contraseña ---- */
 function tryOpen(){
   if(state!=='lock')return;
   const v=pw.value.trim().toLowerCase();
@@ -227,7 +242,6 @@ function tryOpen(){
 $('go').onclick=tryOpen;
 pw.addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen()});
 
-/* ---- escena ---- */
 function startScene(){
   $('l-title').textContent=current.title;$('l-kick').textContent=current.kicker||'';
   shown=-1;$('done').textContent='';$('rest').textContent=current.text;
@@ -251,7 +265,6 @@ function setLight(r){
   if(r<=0)dark.style.background='rgba(5,1,2,.97)';
 }
 
-/* ---- cerillo ---- */
 function move(e){
   const p=e.touches?e.touches[0]:e;
   mx=p.clientX;my=p.clientY;
@@ -272,7 +285,6 @@ function ignite(){
   match.classList.remove('hot');
 }
 
-/* ---- bucle: luz creciente, vela que se consume, apagado ---- */
 const ease=x=>x*x*(3-2*x);
 function loop(now){
   if(state==='lock')return;
@@ -280,19 +292,18 @@ function loop(now){
     const t=(now-t0)/1000,T=current.typeTime,total=T+current.hold;
     const p=Math.min(t/total,1);
     const R=Math.max(innerWidth,innerHeight)*1.05;
-    const grow=ease(Math.min(t/4,1));                       // la luz se abre
-    const fade=Math.min(1,Math.max(0,(total-t)/Math.min(10,total*.2))); // se va apagando al final
+    const grow=ease(Math.min(t/4,1));                      
+    const fade=Math.min(1,Math.max(0,(total-t)/Math.min(10,total*.2)));
     body.style.height=(150-120*p)+'px';
     flame.style.height=(56*(0.45+0.55*fade))+'px';
     setLight(R*grow*ease(fade)*(0.97+Math.random()*.03));
 
-    // escritura progresiva
     const full=current.text,n=Math.floor(full.length*Math.min(t/T,1));
     if(n!==shown){
       shown=n;$('done').textContent=full.slice(0,n);$('rest').textContent=full.slice(n);
       if(n>=full.length)$('l-sign').classList.add('show');
     }
-    // el papel baja suavemente siguiendo el texto
+    
     const sc=$('scroll'),target=Math.max(0,$('mark').offsetTop-sc.clientHeight*.6);
     sc.scrollTop+=(target-sc.scrollTop)*.08;
     sc.classList.toggle('scrolled',sc.scrollTop>6);

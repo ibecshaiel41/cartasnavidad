@@ -50,7 +50,7 @@ button:focus-visible{outline:3px solid #fff8}
 .orn{display:flex;align-items:center;justify-content:center;gap:8px;color:#c9a15a;margin:.5em auto 1em;width:60%;font-size:.9rem}
 .orn span{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a15a,transparent)}
 .paper p{font-family:'Caveat','Segoe Script',cursive;font-weight:500;font-size:clamp(1.35rem,4.6vw,1.85rem);line-height:1.5;text-align:center;white-space:pre-line;color:var(--wine)}
-.paper .sign{font-family:'Great Vibes',cursive;font-size:clamp(1.8rem,6.5vw,2.6rem);margin:.5em 0 .2em;text-align:center;opacity:0;transition:opacity 3s}
+.paper .sign{font-family:'Great Vibes',cursive;font-size:clamp(1.8rem,6.5vw,2.6rem);margin:.4em 0 0;padding-bottom:1.1em;line-height:1.5;text-align:center;opacity:0;transition:opacity 3s}
 .paper .sign.show{opacity:1}
 .scroll{position:relative;overflow:hidden;flex:1;min-height:0;padding:0 4px}
 .scroll.scrolled{-webkit-mask-image:linear-gradient(transparent 0,#000 12%);mask-image:linear-gradient(transparent 0,#000 12%)}
@@ -304,7 +304,7 @@ function loop(now){
       if(n>=full.length)$('l-sign').classList.add('show');
     }
 
-    const sc=$('scroll'),target=Math.max(0,$('mark').offsetTop-sc.clientHeight*.6);
+    const sc=$('scroll'),target=shown>=full.length?sc.scrollHeight-sc.clientHeight:Math.max(0,$('mark').offsetTop-sc.clientHeight*.6);
     sc.scrollTop+=(target-sc.scrollTop)*.08;
     sc.classList.toggle('scrolled',sc.scrollTop>6);
 

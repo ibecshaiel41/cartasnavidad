@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Una carta para ti</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&family=Caveat:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#2a0a10;--ink:#3b2412;--paper:#ecd9b0;--gold:#d9a441;--seal:#8e1b2b}
 *{box-sizing:border-box;margin:0}
@@ -36,13 +36,23 @@ button:focus-visible{outline:3px solid #fff8}
 #msg{min-height:1.4em;color:#ff9aa8;font-size:1.05rem}
 
 #scene{cursor:none;justify-content:flex-start;padding-top:4vh}
-.paper{position:relative;width:min(92vw,640px);padding:clamp(22px,5vw,46px);border-radius:6px;color:var(--ink);text-align:left;max-height:calc(100dvh - 290px);min-height:180px;display:flex;flex-direction:column;
- background:radial-gradient(ellipse at 50% 40%,#f3e4bd,var(--paper) 70%,#c9a96f);box-shadow:0 0 0 1px #8a6a3a55,inset 0 0 40px #8a5a2a66,0 20px 60px #000c}
-.paper h2{text-align:center;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2rem,7vw,3rem);margin-bottom:.4em}
-.paper p{font-size:clamp(1.05rem,3.6vw,1.4rem);line-height:1.55;font-style:italic;white-space:pre-line}
-.paper .sign{font-family:'Great Vibes',cursive;font-style:normal;font-size:clamp(1.7rem,6vw,2.4rem);margin-top:.6em;text-align:right;opacity:0;transition:opacity 3s}
+.paper-wrap{width:min(92vw,640px);max-height:calc(100dvh - 290px);min-height:280px;display:flex;filter:drop-shadow(0 18px 36px #000c)}
+.paper{--wine:#7a1428;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;padding:clamp(14px,4.5vw,28px);
+ background:radial-gradient(circle,#0000 2.2px,#cdbb98 2.7px,#cdbb98 3.2px,#0000 3.7px) 0 0/9px 9px,radial-gradient(circle,#0000 2.2px,#cdbb98 2.7px,#cdbb98 3.2px,#0000 3.7px) 4.5px 4.5px/9px 9px,#f7eedb;
+ -webkit-mask:linear-gradient(#000 0 0) 8px 8px/calc(100% - 16px) calc(100% - 16px) no-repeat,radial-gradient(circle,#000 7.4px,#0000 8px) 0 0/16px 16px repeat-x,radial-gradient(circle,#000 7.4px,#0000 8px) 0 100%/16px 16px repeat-x,radial-gradient(circle,#000 7.4px,#0000 8px) 0 0/16px 16px repeat-y,radial-gradient(circle,#000 7.4px,#0000 8px) 100% 0/16px 16px repeat-y;mask:linear-gradient(#000 0 0) 8px 8px/calc(100% - 16px) calc(100% - 16px) no-repeat,radial-gradient(circle,#000 7.4px,#0000 8px) 0 0/16px 16px repeat-x,radial-gradient(circle,#000 7.4px,#0000 8px) 0 100%/16px 16px repeat-x,radial-gradient(circle,#000 7.4px,#0000 8px) 0 0/16px 16px repeat-y,radial-gradient(circle,#000 7.4px,#0000 8px) 100% 0/16px 16px repeat-y}
+.card{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:4px clamp(14px,4vw,32px) 2px;color:var(--wine);
+ background:radial-gradient(ellipse at 50% 30%,#faf2e0,#f2e5c9 85%);box-shadow:0 0 0 1px #b88a7a66,inset 0 0 30px #c9a77a55}
+.card::before{content:"";position:absolute;inset:5px;border:1px solid #a24a5c77;pointer-events:none}
+.crest,.foot{display:block;width:min(100%,300px);margin:0 auto;flex:none;overflow:visible}
+.crest{max-height:15vh} .foot{max-height:9vh;margin-top:4px}
+.paper h2{text-align:center;font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(2.3rem,9vw,3.5rem);line-height:1.1;color:var(--wine);margin:.1em 0 0}
+.kicker{text-align:center;font-family:'Cormorant Garamond',serif;letter-spacing:.28em;text-transform:uppercase;font-size:clamp(.7rem,2.6vw,.9rem);color:#46583f;margin-top:.2em}
+.orn{display:flex;align-items:center;justify-content:center;gap:8px;color:#c9a15a;margin:.5em auto 1em;width:60%;font-size:.9rem}
+.orn span{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a15a,transparent)}
+.paper p{font-family:'Caveat','Segoe Script',cursive;font-weight:500;font-size:clamp(1.35rem,4.6vw,1.85rem);line-height:1.5;text-align:center;white-space:pre-line;color:var(--wine)}
+.paper .sign{font-family:'Great Vibes',cursive;font-size:clamp(1.8rem,6.5vw,2.6rem);margin:.5em 0 .2em;text-align:center;opacity:0;transition:opacity 3s}
 .paper .sign.show{opacity:1}
-.scroll{position:relative;overflow:hidden;flex:1;padding-right:4px}
+.scroll{position:relative;overflow:hidden;flex:1;min-height:0;padding:0 4px}
 .scroll.scrolled{-webkit-mask-image:linear-gradient(transparent 0,#000 12%);mask-image:linear-gradient(transparent 0,#000 12%)}
 #rest{visibility:hidden}
 #mark{display:inline-block;width:0;height:1em}
@@ -66,7 +76,17 @@ button:focus-visible{outline:3px solid #fff8}
 #match .head{left:-7px;top:-9px;width:14px;height:18px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e0453a,#7a0d0d)}
 #match .fl{left:-5px;top:-26px;width:10px;height:20px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 75%,#fff,#ffb23e 60%,transparent 75%);opacity:0;animation:flick .15s infinite alternate}
 #match.hot .fl{opacity:1}
-@media (prefers-reduced-motion:reduce){#flame.on,#match .fl{animation:none}}
+.fx{opacity:0;transform:translateY(24px);transition:opacity 1.6s,transform 1.6s}
+.fx.vis{opacity:1;transform:none}
+button.fx{pointer-events:none}button.fx.vis{pointer-events:auto}
+.endword{font-family:'Great Vibes',cursive;font-size:clamp(3rem,13vw,4.6rem);color:#f3e3c3;line-height:1;margin-top:-6px}
+#santa{width:min(44vw,180px);height:auto;max-height:32vh;overflow:visible}
+#santa .arm{transform-origin:162px 168px;animation:wave .6s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.ho{font-family:'Great Vibes',cursive;font-size:clamp(3rem,15vw,5.4rem);line-height:1;color:#e8283c;text-shadow:0 0 22px #e8283c88,0 3px 0 #5a0710}
+.ho.vis{animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#santa .arm,.ho.vis{animation:none}#flame.on,#match .fl{animation:none}}
 </style>
 </head>
 <body>
@@ -78,7 +98,7 @@ button:focus-visible{outline:3px solid #fff8}
     <div class="env-letter"></div>
     <div class="env-front"></div>
     <div class="env-flap"></div>
-    <div class="seal">🎄</div>
+    <div class="seal">♥</div>
   </div>
   <div class="pass">
     <input id="pw" type="password" placeholder="Contraseña" autocomplete="off" aria-label="Contraseña">
@@ -88,47 +108,100 @@ button:focus-visible{outline:3px solid #fff8}
 </div>
 
 <div class="screen hidden" id="scene">
-  <div class="paper" id="paper">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4313f"/><stop offset="1" stop-color="#6a0e1b"/></linearGradient>
+    <g id="sprig">
+      <path d="M2 34Q45 26 98 8" fill="none" stroke="#5a4a2e" stroke-width="1.6"/>
+      <path d="M14 32l-6-12M14 32l-4 8M26 30l-5-14M26 30l-2 10M38 27l-4-15M38 27v11M50 24l-3-15M50 24l2 11M62 20l-2-15M62 20l4 10M74 16l-1-13M74 16l6 9M86 11l1-9M86 11l7 7" fill="none" stroke="#4f6f48" stroke-width="2" stroke-linecap="round"/>
+      <path d="M30 28c-8-10 0-20 10-16 4 10-2 16-10 16zM58 22c-2-11 8-16 15-10 0 9-7 13-15 10z" fill="#3f5d3a"/>
+      <circle cx="44" cy="30" r="3.4" fill="#b3202f"/><circle cx="50" cy="34" r="3.4" fill="#c2303d"/><circle cx="38" cy="34" r="3" fill="#a31826"/>
+      <circle cx="70" cy="22" r="3" fill="#b3202f"/><circle cx="75" cy="26" r="3" fill="#c2303d"/>
+    </g>
+    <g id="bow">
+      <path d="M60 30C40-2 6 4 10 28 13 44 40 40 60 30z" fill="url(#rb)"/>
+      <path d="M60 30C80-2 114 4 110 28 107 44 80 40 60 30z" fill="url(#rb)"/>
+      <path d="M56 34 34 66l12-4 6 6 12-30zM64 34l22 32-12-4-6 6-12-30z" fill="#8e1b2b"/>
+      <rect x="52" y="23" width="16" height="15" rx="5" fill="#a3202f"/>
+      <path d="M20 22C30 14 42 18 54 28M100 22C90 14 78 18 66 28" fill="none" stroke="#e86a78" stroke-width="1.2" opacity=".6"/>
+    </g>
+  </defs></svg>
+  <div class="paper-wrap"><div class="paper" id="paper"><div class="card">
+    <svg class="crest" viewBox="0 0 300 96" aria-hidden="true">
+      <use href="#sprig" transform="translate(150 36) scale(-1,1) rotate(18) scale(1.3)"/>
+      <use href="#sprig" transform="translate(150 36) rotate(18) scale(1.3)"/>
+      <use href="#sprig" transform="translate(150 34) scale(-1,1) rotate(-6) scale(1.05)" opacity=".9"/>
+      <use href="#sprig" transform="translate(150 34) rotate(-6) scale(1.05)" opacity=".9"/>
+      <use href="#bow" transform="translate(90 0)"/>
+    </svg>
     <div class="scroll" id="scroll">
+      <div class="kicker" id="l-kick"></div>
       <h2 id="l-title"></h2>
+      <div class="orn"><span></span>✦<span></span></div>
       <p><span id="done"></span><i id="mark"></i><span id="rest"></span></p>
       <div class="sign" id="l-sign"></div>
     </div>
-  </div>
+    <svg class="foot" viewBox="0 0 300 48" aria-hidden="true">
+      <path d="M40 24H112M188 24H260" stroke="#c9a15a" stroke-width="1"/>
+      <use href="#sprig" transform="translate(114 26) scale(-.5,.5)"/>
+      <use href="#sprig" transform="translate(186 26) scale(.5)"/>
+      <use href="#bow" transform="translate(126 8) scale(.4)"/>
+      <use href="#sprig" transform="translate(2 46) rotate(-35) scale(.55)"/>
+      <use href="#sprig" transform="translate(298 46) scale(-1,1) rotate(-35) scale(.55)"/>
+    </svg>
+  </div></div></div>
   <div id="dark"></div>
   <div id="hint">Pasa el cerillo por la mecha para encender la vela y revelar tu carta</div>
   <div class="candle-wrap">
     <div id="flame"></div><div id="wick"></div><div id="body"></div><div id="plate"></div>
   </div>
-  <div id="end"><div class="big">Hasta pronto…</div><button id="again">Volver al sobre</button></div>
+  <div id="end">
+    <div class="big">Lo mejor de este año fue encontrarlos, y lo mejor del siguiente será poder disfrutarlos</div>
+    <div class="endword fx" id="e2">The End</div>
+    <svg id="santa" class="fx" viewBox="0 0 200 230" aria-hidden="true">
+      <g transform="rotate(8 40 160)"><rect x="28" y="150" width="24" height="72" rx="12" fill="#c8202f"/><rect x="28" y="196" width="24" height="9" fill="#fff"/><circle cx="40" cy="214" r="13" fill="#fff"/></g>
+      <path d="M26 232C26 165 58 140 100 140S174 165 174 232Z" fill="#c8202f"/>
+      <rect x="93" y="145" width="14" height="87" fill="#fff"/>
+      <rect x="26" y="192" width="148" height="17" fill="#231a1a"/><rect x="86" y="189" width="28" height="23" rx="3" fill="none" stroke="#e0b24a" stroke-width="4"/>
+      <circle cx="100" cy="102" r="42" fill="#f5c9a6"/>
+      <circle cx="74" cy="106" r="8" fill="#ee9a8c" opacity=".55"/><circle cx="126" cy="106" r="8" fill="#ee9a8c" opacity=".55"/>
+      <circle cx="86" cy="94" r="3.6" fill="#222"/><circle cx="114" cy="94" r="3.6" fill="#222"/>
+      <path d="M77 85q9-7 18-1M105 84q9-6 18 1" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M58 102C54 152 80 174 100 174S146 152 142 102C132 126 68 126 58 102Z" fill="#fff"/>
+      <ellipse cx="100" cy="132" rx="8" ry="6" fill="#8e1b2b"/>
+      <ellipse cx="86" cy="116" rx="17" ry="9" fill="#fff" transform="rotate(-12 86 116)"/><ellipse cx="114" cy="116" rx="17" ry="9" fill="#fff" transform="rotate(12 114 116)"/>
+      <circle cx="100" cy="106" r="7" fill="#e8998a"/>
+      <path d="M57 76C58 32 96 10 135 28c15 8 17 24 15 48Z" fill="#c8202f"/>
+      <rect x="50" y="66" width="102" height="22" rx="11" fill="#fff"/>
+      <circle cx="148" cy="26" r="12" fill="#fff"/>
+      <g class="arm"><rect x="150" y="96" width="24" height="74" rx="12" fill="#c8202f"/><rect x="150" y="112" width="24" height="9" fill="#fff"/><circle cx="162" cy="94" r="14" fill="#fff"/></g>
+    </svg>
+    <div class="ho fx" id="e3">¡Jo, jo, jo!</div>
+    <button id="again" class="fx">Volver al sobre</button>
+  </div>
 </div>
 
 <div id="match"><i class="stick"></i><i class="head"></i><i class="fl"></i></div>
 
 <script>
-
-/* ========================================================= prueba2234 */
+/* ========================================================= */
 const LETTERS = [
-  { pass:"en tu silencio encontre amistad", typeTime:30, hold:10, title:"Donde descansa mi alma,",
+  { pass:"en tu silencio encontré amistad", typeTime:40, hold:15, kicker:"Una carta para ti", title:"Donde descansa mi alma,",
     text:`Querida Sara:
-    Contigo encontré una comodidad muy bonita: esa en la que no hace falta hablar para estar
-    en paz. Epicuro pensaba que la amistad es de los bienes más grandes para vivir feliz y en
-    calma, y a tu lado, incluso en silencio, entiendo por qué.
-    También me enseñaste a ser valiente. Admiro que digas lo que sientes, sin esconderlo, y
-    cuando te veo me dan ganas de atreverme yo también.
-    Haberte encontrado ha sido el mayor regalo navideño de este año. Gracias por ser mi
-    calma y mi ejemplo.
-    Ojalá sepas que ese lugar tranquilo que me regalas también lo tienes en mí. Cuando no
-    quieras hablar, me quedo contigo; y cuando quieras decirlo todo, aquí estoy para
-    escucharte.
-    Feliz Navidad. Ojalá la vida te abrace tan bonito como se siente estar contigo.`, 
-    sign:"Con cariño, Selene." },
-  { pass:"mi capitulo favorito", typeTime:10, hold:2, title:",",
-    text:``, 
-    sign:"" },
-  { pass:"contigo soy libre", typeTime:10, hold:2, title:",",
-    text:``, 
-    sign:"" }
+Contigo encontré una comodidad muy bonita: esa en la que no hace falta hablar para estar
+en paz. Epicuro pensaba que la amistad es de los bienes más grandes para vivir feliz y en
+calma, y a tu lado, incluso en silencio, entiendo por qué.
+También me enseñaste a ser valiente. Admiro que digas lo que sientes, sin esconderlo, y
+cuando te veo me dan ganas de atreverme yo también.
+Haberte encontrado ha sido el mayor regalo navideño de este año. Gracias por ser mi
+calma y mi ejemplo.
+Ojalá sepas que ese lugar tranquilo que me regalas también lo tienes en mí. Cuando no
+quieras hablar, me quedo contigo; y cuando quieras decirlo todo, aquí estoy para
+escucharte.
+Feliz Navidad. Ojalá la vida te abrace tan bonito como se siente estar contigo.`, sign:"Con cariño,Selene"},
+  { pass:"mi capítulo favorito", typeTime:40, hold:15, kicker:"Una carta para ti", title:",",
+    text:``, sign:"" },
+  { pass:"contigo soy libre", typeTime:40, hold:15, kicker:"Una carta para ti", title:",",
+    text:``, sign:"" }
 ];
 
 const $=id=>document.getElementById(id);
@@ -136,6 +209,7 @@ const lock=$('lock'),scene=$('scene'),env=$('envelope'),pw=$('pw'),msg=$('msg');
 const dark=$('dark'),flame=$('flame'),wick=$('wick'),body=$('body'),match=$('match'),hint=$('hint'),end=$('end');
 let shown=-1,current=null,state='lock',lit=false,t0=0,mx=innerWidth/2,my=innerHeight/2;
 
+/* ---- contraseña ---- */
 function tryOpen(){
   if(state!=='lock')return;
   const v=pw.value.trim().toLowerCase();
@@ -153,8 +227,9 @@ function tryOpen(){
 $('go').onclick=tryOpen;
 pw.addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen()});
 
+/* ---- escena ---- */
 function startScene(){
-  $('l-title').textContent=current.title;
+  $('l-title').textContent=current.title;$('l-kick').textContent=current.kicker||'';
   shown=-1;$('done').textContent='';$('rest').textContent=current.text;
   $('l-sign').textContent=current.sign;$('l-sign').classList.remove('show');
   $('scroll').scrollTop=0;$('scroll').classList.remove('scrolled');
@@ -176,6 +251,7 @@ function setLight(r){
   if(r<=0)dark.style.background='rgba(5,1,2,.97)';
 }
 
+/* ---- cerillo ---- */
 function move(e){
   const p=e.touches?e.touches[0]:e;
   mx=p.clientX;my=p.clientY;
@@ -196,6 +272,7 @@ function ignite(){
   match.classList.remove('hot');
 }
 
+/* ---- bucle: luz creciente, vela que se consume, apagado ---- */
 const ease=x=>x*x*(3-2*x);
 function loop(now){
   if(state==='lock')return;
@@ -203,31 +280,42 @@ function loop(now){
     const t=(now-t0)/1000,T=current.typeTime,total=T+current.hold;
     const p=Math.min(t/total,1);
     const R=Math.max(innerWidth,innerHeight)*1.05;
-    const grow=ease(Math.min(t/4,1));                       
-    const fade=Math.min(1,Math.max(0,(total-t)/Math.min(10,total*.2))); 
+    const grow=ease(Math.min(t/4,1));                       // la luz se abre
+    const fade=Math.min(1,Math.max(0,(total-t)/Math.min(10,total*.2))); // se va apagando al final
     body.style.height=(150-120*p)+'px';
     flame.style.height=(56*(0.45+0.55*fade))+'px';
     setLight(R*grow*ease(fade)*(0.97+Math.random()*.03));
 
+    // escritura progresiva
     const full=current.text,n=Math.floor(full.length*Math.min(t/T,1));
     if(n!==shown){
       shown=n;$('done').textContent=full.slice(0,n);$('rest').textContent=full.slice(n);
       if(n>=full.length)$('l-sign').classList.add('show');
     }
-
+    // el papel baja suavemente siguiendo el texto
     const sc=$('scroll'),target=Math.max(0,$('mark').offsetTop-sc.clientHeight*.6);
     sc.scrollTop+=(target-sc.scrollTop)*.08;
     sc.classList.toggle('scrolled',sc.scrollTop>6);
 
     if(t>=total&&state==='burning'){
       state='done';flame.classList.remove('on');setLight(0);
-      setTimeout(()=>end.classList.add('show'),1500);
+      setTimeout(runEnd,1500);
     }
   }
   requestAnimationFrame(loop);
 }
 
+let endT=[];
+function runEnd(){
+  match.style.display='none';document.body.style.cursor='';scene.style.cursor='auto';
+  end.classList.add('show');
+  [['e2',2800],['santa',5000],['e3',6600],['again',10500]].forEach(([id,ms])=>
+    endT.push(setTimeout(()=>$(id).classList.add('vis'),ms)));
+}
 $('again').onclick=()=>{
+  endT.forEach(clearTimeout);endT=[];
+  ['e2','santa','e3','again'].forEach(id=>$(id).classList.remove('vis'));
+  scene.style.cursor='';
   end.classList.remove('show');scene.classList.add('hidden');
   match.style.display='none';document.body.style.cursor='';
   env.classList.remove('open','gone');lock.classList.remove('hidden');
